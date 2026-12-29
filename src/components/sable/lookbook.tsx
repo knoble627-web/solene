@@ -24,6 +24,10 @@ import { useBag } from "../bag";
  */
 
 const N = LOOKS.length;
+/** give a figure's box the same shape as its picture */
+const fit = (img: HTMLImageElement) => {
+  if (img.naturalWidth && img.parentElement) img.parentElement.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+};
 const AUTOPLAY_MS = 4200;
 const IDLE_BEFORE_AUTOPLAY_MS = 7000;
 
@@ -313,7 +317,7 @@ export function Lookbook() {
           >
             <span className="sable-shadow" aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={l.model} alt="" width={l.w} height={1400} draggable={false} decoding="async" />
+            <img src={l.model} alt="" width={l.w} height={1400} draggable={false} decoding="async" ref={(el) => { if (el?.complete) fit(el); }} onLoad={(e) => fit(e.currentTarget)} />
           </button>
         ))}
       </div>

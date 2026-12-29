@@ -4,7 +4,7 @@
  *   a Look    → one outfit
  *   a Piece   → one product (title, price, variants)
  *   a Variant → one size of that product
- * Prices are whole Kenya shillings. Pictures live in /public/looks/.
+ * Prices are whole Kenya shillings. Pictures are loaded from smartduke.studio (the Solène demo).
  */
 export type Variant = { id: number; title: string; available: boolean };
 export type Piece = {
@@ -41,14 +41,14 @@ const sizes = (list: string[], out: string[] = []): Variant[] =>
 const CLOTHES = ["XS", "S", "M", "L"];
 const SHOES = ["37", "38", "39", "40", "41"];
 const ONE = ["One size"];
-const img = (file: string) => `/looks/${file}.webp`;
+const img = (file: string) => `https://smartduke.studio/demo/solene-wardrobe/img/${file}.webp`;
 
 /** the shop: its name, where it is, and how orders reach it */
 export const BRAND = "Vindex Wear";
 export const SITE = {
   city: "Nairobi, Kenya",
   season: "Resort 2027",
-  line: "Five looks for Nairobi days and coast weekends, sold as whole sets or piece by piece.",
+  line: "Five looks for long days, sold as whole sets or piece by piece.",
   /**
    * The WhatsApp number orders are sent to, in international format with no
    * plus or spaces, e.g. "254712345678". While this is empty, "Order on
@@ -67,78 +67,78 @@ export const COLLECTION = { season: "Resort 2027", title: "Made for Kenya,\nmade
 
 export const LOOKS: Look[] = [
   {
-    name: "Westlands",
-    heading: "The Westlands suit",
-    line: "The Nairobi executive: a sharp black suit with gold buttons, for the boardroom and the dinner after.",
-    tone: "#e4dccd",
+    name: "Sand",
+    heading: "The Sand set",
+    line: "A loose linen suit worn with nothing underneath but a tank and the sun.",
+    tone: "#e9dfd0",
     ink: "#3a3128",
-    model: img("westlands-model"),
-    w: 591,
-    alt: "Model in a black double-breasted blazer, wide trousers and a structured handbag",
+    model: img("look1-model"),
+    w: 933,
+    alt: "Model in a sand linen blazer and wide trousers",
     pieces: [
-      { handle: "gold-button-blazer", title: "Gold-button blazer", detail: "Black, double-breasted, gold buttons", price: 9500, image: img("westlands-a"), spot: [54, 26], variants: sizes(CLOTHES) },
-      { handle: "wide-trousers", title: "High-waist wide trousers", detail: "Black, high waist, wide leg", price: 5800, image: img("westlands-b"), spot: [61, 65], variants: sizes(CLOTHES, ["L"]) },
-      { handle: "structured-handbag", title: "Structured top-handle bag", detail: "Black, gold clasp", price: 7200, compareAt: 9000, image: img("westlands-c"), spot: [22, 60], variants: sizes(ONE) },
+      { handle: "linen-blazer", title: "Oversized linen blazer", detail: "Linen, soft shoulder, patch pockets", price: 8500, image: img("look1-a"), spot: [22, 30], variants: sizes(CLOTHES) },
+      { handle: "linen-trousers", title: "Wide linen trousers", detail: "Linen, high waist, wide leg", price: 5500, image: img("look1-b"), spot: [62, 70], variants: sizes(CLOTHES, ["L"]) },
+      { handle: "leather-sandals", title: "Tan leather sandals", detail: "Flat, two wide straps", price: 3800, image: img("look1-c"), spot: [66, 97], variants: sizes(SHOES) },
     ],
   },
   {
-    name: "Kilimani",
-    heading: "The kitenge set",
-    line: "The creative: a tied kitenge shirt, white denim and a bag cut from the same cloth.",
+    name: "Terracotta",
+    heading: "The Terracotta set",
+    line: "One knitted dress in the colour of roof tiles, and a bag big enough for the market.",
     tone: "#e6cdbd",
     ink: "#a3452a",
-    model: img("kilimani-model"),
+    model: img("look2-model"),
     w: 933,
-    alt: "Model in a kitenge print shirt, white wide-leg jeans and a matching print bag",
+    alt: "Model in a terracotta knit dress with a raffia tote",
     pieces: [
-      { handle: "kitenge-tie-shirt", title: "Kitenge tie-front shirt", detail: "Kitenge print, tie front", price: 4500, image: img("kilimani-a"), spot: [54, 28], variants: sizes(CLOTHES) },
-      { handle: "white-wide-jeans", title: "Wide white jeans", detail: "White denim, wide leg", price: 4800, compareAt: 6000, image: img("kilimani-b"), spot: [58, 65], variants: sizes(CLOTHES) },
-      { handle: "kitenge-handbag", title: "Kitenge top-handle bag", detail: "Kitenge print, black trim", price: 5500, image: img("kilimani-c"), spot: [34, 64], variants: sizes(ONE) },
+      { handle: "knit-dress", title: "Ribbed knit midi dress", detail: "Cotton and viscose rib, high neck", price: 6800, image: img("look2-a"), spot: [54, 38], variants: sizes(CLOTHES) },
+      { handle: "raffia-tote", title: "Woven raffia tote", detail: "Hand-woven natural raffia", price: 4200, image: img("look2-b"), spot: [24, 70], variants: sizes(ONE) },
+      { handle: "suede-mules", title: "Flat suede mules", detail: "Suede, closed toe, open back", price: 3600, image: img("look2-c"), spot: [64, 97], variants: sizes(SHOES, ["37"]) },
     ],
   },
   {
-    name: "Diani",
-    heading: "The coast wrap",
-    line: "A coast weekend: a kikoy-stripe wrap dress, a straw hat and a tote for the beach.",
-    tone: "#f0d9bd",
-    ink: "#c2551d",
-    model: img("diani-model"),
+    name: "Ink",
+    heading: "The Ink set",
+    line: "Evening tailoring with the jacket left at home: a waistcoat, a long trouser, a flat shoe.",
+    tone: "#d5d3d0",
+    ink: "#22201e",
+    model: img("look3-model"),
     w: 933,
-    alt: "Model in a striped kikoy wrap dress, a straw hat and a woven tote",
+    alt: "Model in a black waistcoat and wide trousers",
     pieces: [
-      { handle: "straw-hat", title: "Wide-brim straw hat", detail: "Straw, black band", price: 2800, image: img("diani-a"), spot: [51, 6], variants: sizes(ONE) },
-      { handle: "kikoy-wrap-dress", title: "Kikoy wrap dress", detail: "Striped kikoy, halter wrap, tasselled hem", price: 6800, image: img("diani-b"), spot: [55, 52], variants: sizes(CLOTHES) },
-      { handle: "sisal-tote", title: "Beaded sisal tote", detail: "Woven sisal, wooden beads", price: 4200, image: img("diani-c"), spot: [77, 66], variants: sizes(ONE) },
+      { handle: "tailored-waistcoat", title: "Tailored waistcoat", detail: "Deep V, five covered buttons", price: 6500, image: img("look3-a"), spot: [36, 30], variants: sizes(CLOTHES) },
+      { handle: "column-trousers", title: "Column trousers", detail: "High waist, single crease", price: 6200, image: img("look3-b"), spot: [66, 68], variants: sizes(CLOTHES) },
+      { handle: "leather-loafers", title: "Soft leather loafers", detail: "Penny loafer, polished leather", price: 5800, image: img("look3-c"), spot: [66, 96], variants: sizes(SHOES) },
     ],
   },
   {
-    name: "Lamu",
-    heading: "The Lamu kaftan",
-    line: "Long evenings by the sea: a flowing navy and gold kaftan, gold bangles and flat sandals.",
+    name: "Sky",
+    heading: "The Sky set",
+    line: "A shirt two sizes up, white denim and a small bag worn across the body.",
     tone: "#d3dee6",
     ink: "#1f3a5f",
-    model: img("lamu-model"),
+    model: img("look4-model"),
     w: 933,
-    alt: "Model in a long navy and gold embroidered kaftan",
+    alt: "Model in a pale blue shirt and white jeans",
     pieces: [
-      { handle: "lamu-kaftan", title: "Embroidered kaftan", detail: "Navy, gold embroidery, palm print", price: 7800, image: img("lamu-a"), spot: [51, 52], variants: sizes(CLOTHES, ["XS"]) },
-      { handle: "gold-bangles", title: "Stacked gold bangles", detail: "Gold tone, set of stacked bangles", price: 2200, image: img("lamu-b"), spot: [28, 20], variants: sizes(ONE) },
-      { handle: "jewelled-sandals", title: "Jewelled flat sandals", detail: "Flat, jewelled straps", price: 3600, image: img("lamu-c"), spot: [48, 96], variants: sizes(SHOES) },
+      { handle: "poplin-shirt", title: "Oversized poplin shirt", detail: "Cotton poplin, dropped shoulder", price: 4500, image: img("look4-a"), spot: [72, 25], variants: sizes(CLOTHES) },
+      { handle: "white-jeans", title: "Wide white jeans", detail: "White denim, wide leg", price: 4800, image: img("look4-b"), spot: [62, 70], variants: sizes(CLOTHES) },
+      { handle: "belt-bag", title: "Leather belt bag", detail: "Leather, brass turn-lock", price: 4900, image: img("look4-c"), spot: [35, 36], variants: sizes(ONE) },
     ],
   },
   {
-    name: "Gala",
-    heading: "The gala gown",
-    line: "A night out in burgundy: a draped one-shoulder gown with a beaded shoulder and a high slit.",
-    tone: "#ebd3d4",
-    ink: "#7a1f33",
-    model: img("gala-model"),
-    w: 590,
-    alt: "Model in a burgundy one-shoulder gown with a beaded shoulder and a side slit",
+    name: "Butter",
+    heading: "The Butter set",
+    line: "A slip dress the colour of butter, with a soft cardigan thrown over it for the walk home.",
+    tone: "#ece2bd",
+    ink: "#8a6d1f",
+    model: img("look5-model"),
+    w: 933,
+    alt: "Model in a butter slip dress with a cream cardigan",
     pieces: [
-      { handle: "burgundy-gown", title: "Draped one-shoulder gown", detail: "Burgundy, beaded shoulder, side slit", price: 14500, image: img("gala-a"), spot: [49, 52], variants: sizes(CLOTHES, ["XS"]) },
-      { handle: "pearl-bracelet", title: "Crystal chain bracelet", detail: "Crystal chain, gold tone", price: 1800, image: img("gala-b"), spot: [18, 48], variants: sizes(ONE) },
-      { handle: "ankle-strap-heels", title: "Ankle-strap heels", detail: "Burgundy, ankle strap", price: 5200, image: img("gala-c"), spot: [52, 93], variants: sizes(SHOES) },
+      { handle: "slip-dress", title: "Bias-cut slip dress", detail: "Washed satin, cowl neck", price: 6500, image: img("look5-a"), spot: [50, 62], variants: sizes(CLOTHES, ["XS"]) },
+      { handle: "cotton-cardigan", title: "Fine cotton cardigan", detail: "Fine cotton knit, shell buttons", price: 4500, image: img("look5-b"), spot: [20, 36], variants: sizes(CLOTHES) },
+      { handle: "shoulder-bag", title: "Small shoulder bag", detail: "Smooth leather, fixed strap", price: 6800, image: img("look5-c"), spot: [86, 37], variants: sizes(ONE) },
     ],
   },
 ];

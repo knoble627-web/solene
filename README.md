@@ -25,5 +25,5 @@ message to that number.
 ## Changing things
 
 - Names, prices, descriptions, colours, sizes: `src/data/looks.ts`
-- Pictures: `public/looks/` (keep the same file names to swap one)
+- Pictures: the `img` line in `src/data/looks.ts` (currently the Solène demo pictures on smartduke.studio)
 - The shop name and city: `BRAND` and `SITE` at the top of `src/data/looks.ts`
